@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF → Voice Pro</title>
+  <meta name="description" content="Upload a PDF, extract text, edit or translate, convert to speech, and download the audio." />
+  <link rel="icon" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="./assets/logo.svg" alt="PDF to Voice logo" />
+      <div class="brand-copy">
+        <h1>PDF <span aria-hidden="true">→</span> Voice</h1>
+        <p class="subtitle">Dark • Modern • Accessible</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <section class="card">
+      <div class="grid-top">
+        <div class="uploader" id="dropzone" aria-label="PDF upload area" tabindex="0">
+          <input id="fileInput" class="visually-hidden" type="file" accept="application/pdf" aria-label="Choose PDF file" />
+          <div class="uploader-inner">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M19 15v4H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4h-2zM11 16h2V8l3.5 3.5 1.4-1.4L12 4l-5.9 6.1 1.4 1.4L11 8v8z"/></svg>
+            </div>
+            <p class="uploader-title">Drag & drop your PDF</p>
+            <p class="uploader-sub">or</p>
+            <button id="browseBtn" class="btn btn-primary">Choose PDF</button>
+            <p id="fileMeta" class="file-meta" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="control-item">
+            <label for="sourceLang">Translate: From</label>
+            <select id="sourceLang" class="select">
+              <option value="auto" selected>Auto detect</option>
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="hi">Hindi</option>
+              <option value="ta">Tamil</option>
+              <option value="fr">French</option>
+            </select>
+          </div>
+          <div class="control-item">
+            <label for="targetLang">To</label>
+            <select id="targetLang" class="select">
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="hi">Hindi</option>
+              <option value="ta" selected>Tamil</option>
+              <option value="fr">French</option>
+            </select>
+          </div>
+          <div class="control-item action-group">
+            <button id="extractBtn" class="btn">Extract Text</button>
+            <button id="translateBtn" class="btn btn-accent" disabled>Translate</button>
+            <button id="convertBtn" class="btn btn-success" disabled>Convert to Speech</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress" aria-live="polite">
+        <div class="progress-step" id="stepUpload">
+          <span class="dot"></span>
+          <span class="label">Upload</span>
+        </div>
+        <div class="progress-step" id="stepExtract">
+          <span class="dot"></span>
+          <span class="label">Extract</span>
+        </div>
+        <div class="progress-step" id="stepTranslate">
+          <span class="dot"></span>
+          <span class="label">Translate</span>
+        </div>
+        <div class="progress-step" id="stepConvert">
+          <span class="dot"></span>
+          <span class="label">Convert</span>
+        </div>
+      </div>
+
+      <div class="layout">
+        <div class="preview">
+          <h2 class="section-title">Extracted / Translated Text (Editable)</h2>
+          <textarea id="textBox" class="scrollbox text-edit" aria-label="Text editor (you can edit before converting)"
+            placeholder="Your text will appear here after extraction. You can edit it, then translate or convert to speech."></textarea>
+        </div>
+        <div class="player">
+          <h2 class="section-title">Audio Preview</h2>
+          <audio id="audio" controls preload="none" aria-label="Audio preview player"></audio>
+          <a id="downloadLink" class="btn btn-outline" href="#" download="speech.mp3" aria-disabled="true">Download Audio</a>
+        </div>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Built for keyboard & screen readers • © PDF→Voice</p>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
